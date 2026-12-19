@@ -34,6 +34,12 @@ em ordem cronológica inversa.
   Altopiano di Asiago 1916 / Vicenza, partilhada com o filho). Só por
   URL directo; sem link no menu nem no sitemap. Design próprio (fontes
   Oswald/Spectral, não usa `style.css`); 16 imagens em base64
+- `/ecocentro.html` — página órfã (criada 19/12/2026): onde está hoje
+  o ecocentro móvel em Lisboa. Usa `style.css` + mapa Leaflet (CDN
+  unpkg) com fundo OpenStreetMap. Lê os dados em direto do ArcGIS da
+  CML (camada «Ecocentros Móveis»); se falhar, usa a cópia em
+  `assets/data/ecocentros-moveis.geojson`. Sem link no menu nem no
+  sitemap
 - `/notes/{slug}.html` — página individual para cada uma das 96 entradas
 - `/feed.xml` — RSS 2.0 com as 50 mais recentes
 

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>davide scarso – ecocentro móvel em Lisboa</title>
+<meta content="Onde está hoje o ecocentro móvel em Lisboa, com mapa e calendário dos locais." name="description"/>
+<link href="https://davidescarso.github.io/ecocentro.html" rel="canonical"/>
+<meta content="Ecocentro móvel em Lisboa" property="og:title"/>
+<meta content="Onde está hoje o ecocentro móvel em Lisboa, com mapa e calendário dos locais." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://davidescarso.github.io/ecocentro.html" property="og:url"/>
+<link href="assets/css/style.css?v=20260510f" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<style>
+  .eco-title { font-size: 28px; font-weight: 400; line-height: 1.25; margin: 0 0 6px; }
+  .eco-sub { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+  #eco-map { height: 460px; border: 1px solid var(--muted-soft); margin: 0 0 14px; background: #eee; z-index: 0; }
+  .eco-legend { font-size: 14px; color: var(--muted); margin: 0 0 40px; }
+  .eco-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+  .eco-dot.hoje { background: var(--rust); }
+  .eco-dot.outro { background: #fff; border: 2px solid #888; box-sizing: border-box; }
+  .eco-h2 { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 400; color: var(--rust); margin: 0 0 14px; }
+  .eco-h2.cinza { color: var(--muted); margin-top: 44px; }
+  .eco-list { list-style: none; margin: 0; padding: 0; }
+  .eco-list li { padding: 10px 0; border-top: 1px solid var(--muted-soft); line-height: 1.4; cursor: pointer; }
+  .eco-list li:last-child { border-bottom: 1px solid var(--muted-soft); }
+  .eco-rua { font-size: 18px; }
+  .eco-det { font-size: 14px; color: var(--muted); }
+  .eco-quando { font-size: 14px; color: var(--ink-soft); }
+  .eco-list.hoje .eco-rua { font-size: 21px; }
+  .eco-vazio { color: var(--muted); }
+  .eco-fonte { font-size: 13px; color: var(--muted); margin: 40px 0 0; line-height: 1.5; }
+  .leaflet-popup-content { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+  @media (max-width: 640px) { #eco-map { height: 340px; } }
+</style>
+</head>
+<body class="page lang-pending">
+<header class="col">
+<a class="brand" href="index.html">Davide Scarso</a>
+<nav>
+<a href="notas.html" data-i18n="nav_notas">notas</a>
+<a href="cronicas.html" data-i18n="nav_cronicas">crónicas</a>
+<a href="research.html" data-i18n="nav_research">pesquisa</a>
+<a href="about.html" data-i18n="nav_about">sobre</a>
+</nav>
+</header>
+<main class="col">
+<h1 class="eco-title">Ecocentro móvel em Lisboa</h1>
+<p class="eco-sub" id="eco-data">&nbsp;</p>
+
+<div id="eco-map"></div>
+<p class="eco-legend"><span class="eco-dot hoje"></span>onde está hoje &nbsp;&nbsp; <span class="eco-dot outro"></span>outros locais do calendário</p>
+
+<h2 class="eco-h2">— Hoje</h2>
+<ul class="eco-list hoje" id="eco-hoje"><li class="eco-vazio">A carregar…</li></ul>
+
+<h2 class="eco-h2 cinza">— Próximas paragens</h2>
+<ul class="eco-list" id="eco-todos"></ul>
+
+<p class="eco-fonte">Dados: Câmara Municipal de Lisboa, Direção Municipal de Higiene Urbana (camada «Ecocentros Móveis» do serviço de recolha seletiva). <span id="eco-origem"></span> As datas são calculadas a partir do calendário publicado pela Câmara, que não indica horários. Convém confirmar no site da CML antes de carregar o carro.</p>
+</main>
+<footer class="col">
+<div class="footer-bar">
+<a class="archive-link" href="arquivo.html" data-i18n="archive_link">arquivo completo →</a>
+<a class="archive-link js-email" data-email-user="dascarso" data-email-domain="mailbox" data-email-tld="org" data-email-keep-label="1" href="#">contato →</a>
+</div>
+</footer>
+<script src="assets/js/main.js?v=20260510f"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  var FONTE = "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/Amb_Reciclagem/FeatureServer/3/query?outFields=*&where=1%3D1&f=geojson";
+  var COPIA = "assets/data/ecocentros-moveis.geojson";
+  var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var FREGUESIAS = {
+    "P.Nações": "Parque das Nações", "S.Dom.Benfic": "São Domingos de Benfica", "Av.Novas": "Avenidas Novas",
+    "StaClara": "Santa Clara", "StaMariaMaio": "Santa Maria Maior", "S.Vicente": "São Vicente",
+    "C.Ourique": "Campo de Ourique", "PenhaFrança": "Penha de França"
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Data de hoje em Lisboa (não a do aparelho, se estiver noutro fuso)
+  function hojeLisboa() {
+    var p = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" })
+      .format(new Date()).split("-");
+    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  }
+
+  // "Dias: 25 a 30/31(Jun,Ago,Out,Dez,Fev,Abr)" -> {de: 25, ate: 31, meses: [5,7,9,11,1,3]}
+  function lerCalendario(obs) {
+    var m = /(\d+)\s*a\s*(\d+)(?:\s*\/\s*(\d+))?\s*\(([^)]*)\)/.exec(obs || "");
+    if (!m) return null;
+    var meses = m[4].split(",").map(function (x) { return MESES.indexOf(x.trim().toLowerCase().slice(0, 3)); })
+      .filter(function (i) { return i >= 0; });
+    return { de: +m[1], ate: +(m[3] || m[2]), meses: meses };
+  }
+
+  function estaLa(cal, d) {
+    var dia = d.getUTCDate();
+    return cal && cal.meses.indexOf(d.getUTCMonth()) >= 0 && dia >= cal.de && dia <= cal.ate;
+  }
+
+  // Primeiro dia, de hoje em diante, em que o ecocentro está neste local
+  function proximaVez(cal, hoje) {
+    if (!cal) return null;
+    for (var i = 0; i < 100; i++) {
+      var d = new Date(hoje.getTime() + i * 86400000);
+      if (estaLa(cal, d)) return { dias: i, data: d };
+    }
+    return null;
+  }
+
+  function periodo(cal, d) {
+    var ate = Math.min(cal.ate, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate());
+    return cal.de + " a " + ate + " de " + MESES_LONGOS[d.getUTCMonth()];
+  }
+
+  function mostrar(geo, origem) {
+    var hoje = hojeLisboa();
+    document.getElementById("eco-data").textContent =
+      "Hoje, " + hoje.getUTCDate() + " de " + MESES_LONGOS[hoje.getUTCMonth()] + " de " + hoje.getUTCFullYear();
+    document.getElementById("eco-origem").textContent = origem;
+
+    var locais = geo.features.filter(function (f) { return f.geometry && f.geometry.coordinates; }).map(function (f) {
+      var p = f.properties || {};
+      var cal = lerCalendario(p.PRSL_OBS);
+      return {
+        lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1],
+        rua: p.TOP_MOD_1 || "(sem morada)", ref: p.PRSL_LOCAL || "",
+        freg: FREGUESIAS[p.FRE_AB] || p.FRE_AB || "", obs: p.PRSL_OBS || "",
+        cal: cal, prox: proximaVez(cal, hoje)
+      };
+    });
+    locais.sort(function (a, b) {
+      return (a.prox ? a.prox.dias : 999) - (b.prox ? b.prox.dias : 999) || a.freg.localeCompare(b.freg, "pt");
+    });
+
+    // Se a biblioteca do mapa não carregar, a lista funciona na mesma
+    var mapa = null;
+    if (window.L) {
+      mapa = L.map("eco-map", { scrollWheelZoom: false }).setView([38.74, -9.15], 12);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(mapa);
+    } else {
+      document.getElementById("eco-map").style.display = "none";
+      document.querySelector(".eco-legend").style.display = "none";
+    }
+
+    var ulHoje = document.getElementById("eco-hoje"), ulTodos = document.getElementById("eco-todos");
+    ulHoje.innerHTML = ""; ulTodos.innerHTML = "";
+    var limites = [];
+
+    locais.forEach(function (l) {
+      var agora = l.prox && l.prox.dias === 0;
+      var quando = !l.prox ? esc(l.obs)
+        : agora ? "até dia " + periodo(l.cal, l.prox.data).split(" a ")[1]
+        : periodo(l.cal, l.prox.data);
+      var gmaps = "https://www.google.com/maps/search/?api=1&query=" + l.lat + "," + l.lon;
+      var det = [l.freg, l.ref].filter(Boolean).map(esc).join(" · ");
+
+      var marca = mapa && L.circleMarker([l.lat, l.lon], agora
+        ? { radius: 10, color: "#983F12", weight: 2, fillColor: "#B85820", fillOpacity: 0.95 }
+        : { radius: 6, color: "#777", weight: 2, fillColor: "#fff", fillOpacity: 0.9 }
+      ).addTo(mapa).bindPopup(
+        "<strong>" + esc(l.rua) + "</strong><br>" + (det ? det + "<br>" : "") +
+        (agora ? "<strong>Está cá hoje</strong>, " + quando : "Próxima vez: " + quando) +
+        '<br><a href="' + gmaps + '" target="_blank" rel="noopener">como chegar ↗</a>'
+      );
+      if (marca && agora) marca.bringToFront();
+      limites.push([l.lat, l.lon]);
+
+      var li = document.createElement("li");
+      li.innerHTML = '<div class="eco-rua">' + esc(l.rua) + "</div>" +
+        (det ? '<div class="eco-det">' + det + "</div>" : "") +
+        '<div class="eco-quando">' + quando + ' · <a href="' + gmaps + '" target="_blank" rel="noopener">como chegar ↗</a></div>';
+      li.addEventListener("click", function (e) {
+        if (e.target.tagName === "A" || !mapa) return;
+        mapa.setView([l.lat, l.lon], 16);
+        marca.openPopup();
+        document.getElementById("eco-map").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      (agora ? ulHoje : ulTodos).appendChild(li);
+    });
+
+    if (!ulHoje.children.length) {
+      ulHoje.innerHTML = '<li class="eco-vazio">Hoje o ecocentro móvel não está em nenhum local do calendário.</li>';
+    }
+    if (mapa && limites.length) mapa.fitBounds(limites, { padding: [24, 24] });
+  }
+
+  function falhou(erro) {
+    if (window.console) console.error("ecocentro:", erro);
+    document.getElementById("eco-hoje").innerHTML =
+      '<li class="eco-vazio">Não foi possível carregar os dados. Tente recarregar a página.</li>';
+  }
+
+  function ler(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (g) {
+      if (!g || !g.features || !g.features.length) throw new Error("vazio");
+      return g;
+    });
+  }
+
+  // Primeiro tenta os dados em direto; se falhar, usa a cópia guardada no site
+  ler(FONTE).then(function (g) { return [g, "Lidos em direto do servidor da CML."]; })
+    .catch(function () {
+      return ler(COPIA).then(function (g) {
+        return [g, "O servidor da CML não respondeu, por isso está a ver uma cópia guardada em 19/12/2026."];
+      });
+    })
+    .then(function (r) { mostrar(r[0], r[1]); })
+    .catch(falhou);
+})();
+</script>
+</body>
+</html>
