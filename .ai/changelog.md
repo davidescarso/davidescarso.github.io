@@ -61,3 +61,18 @@ Rewrite radical para modelo diarista-minimalista (Craig Mod / Robin Sloan).
   (`733c8f6`, `c670ae2`, `4ae94dd`, `1e62f41`)
 - Rodapé sem frase de origem, mais perto do corpo
 - ds451/davidescarso.github.io apagado via gh repo delete
+
+## 2026-12-19/20 — página do ecocentro móvel
+- Nova página órfã `ecocentro.html` (mapa Leaflet + lista do ecocentro
+  móvel de Lisboa, dados em direto do ArcGIS da CML, cópia de recurso em
+  `assets/data/ecocentros-moveis.geojson`) (`b70d359`)
+- Lista dos 23 locais escrita no HTML e entrada no sitemap, para os
+  motores de pesquisa (`9bc072c`)
+- Nota «Onde está hoje o ecocentro móvel» com ligação para a página
+  (`5eae143`)
+- Acentos repostos nos nomes das ruas, palavra a palavra (`99e5bf9`)
+- Por fazer, se o Davide quiser: preposições nos nomes («Praça de
+  Londres»), erros nos textos de referência da CML, registo na Google
+  Search Console
+- Secção «O que se pode deixar» (materiais aceites, do folheto da
+  CML/JF Beato de junho de 2023) acrescentada a `ecocentro.html`

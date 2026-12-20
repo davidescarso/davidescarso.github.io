@@ -30,7 +30,14 @@
   .eco-quando { font-size: 14px; color: var(--ink-soft); }
   .eco-list.hoje .eco-rua { font-size: 21px; }
   .eco-vazio { color: var(--muted); }
-  .eco-fonte { font-size: 13px; color: var(--muted); margin: 40px 0 0; line-height: 1.5; }
+  .eco-materiais li { cursor: default; }
+  .eco-mat { font-size: 18px; margin-bottom: 2px; }
+  .eco-sim, .eco-nao { font-size: 14px; color: var(--ink-soft); padding-left: 38px; text-indent: -38px; }
+  .eco-nao { color: var(--muted); }
+  .eco-sim span, .eco-nao span { display: inline-block; width: 38px; text-indent: 0; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .eco-sim span { color: var(--rust); }
+  @media (min-width: 760px) { .eco-materiais { columns: 2; column-gap: 48px; } .eco-materiais li { break-inside: avoid; } .eco-materiais li:last-child { border-bottom: 0; } }
+  main.col > p.eco-fonte { font-size: 13px; color: var(--muted); margin: 18px 0 0; line-height: 1.5; }
   .leaflet-popup-content { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
   @media (max-width: 640px) { #eco-map { height: 340px; } }
 </style>
@@ -47,7 +54,7 @@
 </header>
 <main class="col">
 <h1 class="eco-title">Ecocentro móvel em Lisboa</h1>
-<p class="eco-sub" id="eco-data">&nbsp;</p>
+<p class="eco-sub"><span id="eco-data">&nbsp;</span> · <a href="#materiais">o que se pode lá deixar ↓</a></p>
 
 <div id="eco-map"></div>
 <p class="eco-legend"><span class="eco-dot hoje"></span>onde está hoje &nbsp;&nbsp; <span class="eco-dot outro"></span>outros locais do calendário</p>
@@ -83,6 +90,20 @@
 <li><div class="eco-rua">Rua Manuel Silva Leal</div><div class="eco-det">São Domingos de Benfica · junto à loja do cidadão</div><div class="eco-quando">Dias 13 a 18 de fevereiro, abril, junho, agosto, outubro e dezembro · <a href="https://www.google.com/maps/search/?api=1&amp;query=38.7499708882085,-9.17239278892445" target="_blank" rel="noopener">como chegar ↗</a></div></li>
 <li><div class="eco-rua">Largo Graça</div><div class="eco-det">São Vicente · no largo</div><div class="eco-quando">Dias 19 a 24 de janeiro, março, maio, julho, setembro e novembro · <a href="https://www.google.com/maps/search/?api=1&amp;query=38.7177790719916,-9.12982066312108" target="_blank" rel="noopener">como chegar ↗</a></div></li>
 </ul>
+
+<h2 class="eco-h2 cinza" id="materiais">— O que se pode deixar</h2>
+<ul class="eco-list eco-materiais">
+<li><div class="eco-mat">Embalagens com restos de solventes e tintas</div><div class="eco-sim"><span>Sim</span>embalagens e latas fechadas, de pequena dimensão, com restos de tintas, vernizes, solventes ou produtos de limpeza</div><div class="eco-nao"><span>Não</span>embalagens e latas abertas, com ou sem produto</div></li>
+<li><div class="eco-mat">Latas de spray</div><div class="eco-sim"><span>Sim</span>latas de spray usadas</div><div class="eco-nao"><span>Não</span>latas fechadas com restos de tintas, vernizes e solventes</div></li>
+<li><div class="eco-mat">Lâmpadas normais e tubulares</div><div class="eco-sim"><span>Sim</span>lâmpadas LED e fluorescentes (pode usar a embalagem da lâmpada nova para pôr a velha)</div><div class="eco-nao"><span>Não</span>lâmpadas incandescentes e de halogéneo</div></li>
+<li><div class="eco-mat">Pequenos eletrodomésticos</div><div class="eco-sim"><span>Sim</span>ferros de engomar, torradeiras, facas elétricas, máquinas de barbear, balanças, calculadoras, câmaras de vídeo, gravadores e ferramentas elétricas</div><div class="eco-nao"><span>Não</span>equipamentos maiores do que a boca de entrada</div></li>
+<li><div class="eco-mat">Tinteiros e toners</div><div class="eco-sim"><span>Sim</span>tinteiros e toners</div></li>
+<li><div class="eco-mat">CD e DVD</div><div class="eco-sim"><span>Sim</span>CD e DVD, sem a embalagem</div><div class="eco-nao"><span>Não</span>cassetes e disquetes</div></li>
+<li><div class="eco-mat">Cápsulas de café</div><div class="eco-sim"><span>Sim</span>cápsulas de alumínio</div><div class="eco-nao"><span>Não</span>cápsulas de plástico ou de outro material e filtros de café</div></li>
+<li><div class="eco-mat">Rolhas</div><div class="eco-sim"><span>Sim</span>rolhas de cortiça</div><div class="eco-nao"><span>Não</span>rolhas de plástico ou de outro material</div></li>
+<li><div class="eco-mat">Talheres, tachos e frigideiras</div><div class="eco-sim"><span>Sim</span>desde que sejam metálicos</div><div class="eco-nao"><span>Não</span>talheres de plástico e outros utensílios de cozinha em madeira ou plástico</div></li>
+</ul>
+<p class="eco-fonte">Lista de materiais: folheto «Novo Ecocentro Móvel Lisboa» da Câmara Municipal de Lisboa, na versão distribuída pela <a href="https://jf-beato.pt/wp-content/uploads/2023/06/ECOCENTRO-MOVEL-FOLHETO.pdf" target="_blank" rel="noopener">Junta de Freguesia do Beato</a> em junho de 2023.</p>
 
 <p class="eco-fonte">Dados: Câmara Municipal de Lisboa, Direção Municipal de Higiene Urbana (camada «Ecocentros Móveis» do serviço de recolha seletiva). <span id="eco-origem"></span> As datas são calculadas a partir do calendário publicado pela Câmara, que não indica horários. Convém confirmar no site da CML antes de carregar o carro.</p>
 </main>

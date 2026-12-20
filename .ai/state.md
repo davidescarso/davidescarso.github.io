@@ -42,6 +42,8 @@ em ordem cronológica inversa.
   estão também escritos no HTML (para motores de pesquisa); o código
   substitui essa lista pelas próximas paragens. Se a CML mudar o
   calendário, a lista escrita fica desatualizada e é preciso refazê-la.
+  Tem também a lista de materiais aceites (secção `#materiais`),
+  copiada do folheto da CML/JF Beato de junho de 2023.
   Sem link no menu, mas ligada a partir de uma nota de 20/12/2026
   («Onde está hoje o ecocentro móvel»); está no sitemap (via `PAGES` em
   `scripts/generate_sitemap.py`)
@@ -107,6 +109,18 @@ em ordem cronológica inversa.
 - Bumpar cache `v=...` ao alterar CSS/JS
 - Commit em PT-PT
 - `git push origin main` → produção (GitHub Pages, ~1-2 min)
+- **Cuidados (aprendidos a 20/12/2026):**
+  - `notes.json` está formatado com `indent=1` e sem linha final.
+    Ao acrescentar uma nota por script, gravar com
+    `json.dumps(..., ensure_ascii=False, indent=1)`, senão o ficheiro
+    inteiro aparece como alterado
+  - `generate_notes.py` reescreve todas as páginas em `notes/`, por isso
+    `generate_sitemap.py` (que usa a data de modificação dos ficheiros)
+    muda o `lastmod` de todas as entradas. Para uma página ou nota nova,
+    acrescentar a entrada à mão em `sitemap.xml`
+  - Em notas, ligações para páginas do próprio site devem usar o URL
+    completo (`https://davidescarso.github.io/...`), porque as relativas
+    partem-se dentro de `/notes/`
 
 ## Git
 - **`main`** sincronizada com `origin/main` (publicada).
