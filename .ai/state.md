@@ -42,7 +42,8 @@ em ordem cronológica inversa.
   estão também escritos no HTML (para motores de pesquisa); o código
   substitui essa lista pelas próximas paragens. Se a CML mudar o
   calendário, a lista escrita fica desatualizada e é preciso refazê-la.
-  Sem link no menu; está no sitemap (via `PAGES` em
+  Sem link no menu, mas ligada a partir de uma nota de 20/12/2026
+  («Onde está hoje o ecocentro móvel»); está no sitemap (via `PAGES` em
   `scripts/generate_sitemap.py`)
 - `/notes/{slug}.html` — página individual para cada uma das 96 entradas
 - `/feed.xml` — RSS 2.0 com as 50 mais recentes

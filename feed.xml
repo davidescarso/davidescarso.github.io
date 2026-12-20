@@ -5,8 +5,15 @@
 <link>https://davidescarso.github.io/</link>
 <description>Crónicas, excertos e notas.</description>
 <language>pt-PT</language>
-<lastBuildDate>Thu, 09 Jul 2026 20:00:46 +0000</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 00:25:17 +0000</lastBuildDate>
 <atom:link href="https://davidescarso.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Onde está hoje o ecocentro móvel</title>
+<link>https://davidescarso.github.io/notes/2026-12-20-002500-onde-esta-hoje-o-ecocentro-movel.html</link>
+<guid isPermaLink="true">https://davidescarso.github.io/notes/2026-12-20-002500-onde-esta-hoje-o-ecocentro-movel.html</guid>
+<pubDate>Sun, 20 Dec 2026 00:25:00 +0000</pubDate>
+<description><![CDATA[O ecocentro móvel da Câmara de Lisboa muda de sítio de seis em seis dias. Fiz uma página com mapa que mostra <a href="https://davidescarso.github.io/ecocentro.html">onde está hoje</a> e por onde passa a seguir, a partir dos dados públicos da Câmara.]]></description>
+</item>
 <item>
 <title>Aliens, finalmente</title>
 <link>https://davidescarso.github.io/notes/aliens-finalmente.html</link>
@@ -394,14 +401,6 @@ O nosso 007 até diz isso: "Quem quiser radicalizar-se, pode fazê-lo". Exacto, 
 <guid isPermaLink="true">https://davidescarso.github.io/notes/2021-11-14-010821-sheila-jasanoff-a-falta-de-confianca-na-ciencia.html</guid>
 <pubDate>Sun, 14 Nov 2021 01:08:21 +0000</pubDate>
 <description><![CDATA[Sheila Jasanoff: “A falta de confiança na ciência está relacionada com a falta de confiança na(s) autoridade(s) em geral” (parece-me que "autoridades" no plural corresponde melhor ao discurso da Jasanoff, no singular corre o risco de ser interpretado de forma um bocado reaccionária). « A falta de confiança na ciência está intimamente relacionada com a falta de confiança na(s) autoridade(s) em geral. Nos países em que há altos níveis de falta de confiança no sistema político há também altos níveis de falta de confiança na ciência. Porque aceitamos o conhecimento científico? Não é porque toda a gente faz uma pequena experiência científica. Quando se vai a uma consulta, como se escolhe o médico?<p>Não é porque já se tenha um resultado à partida, mas é porque há uma sobreposição de sistemas de credenciais. [...] Se estiver na Alemanha e olhar para os horários dos autocarros, sabemos que eles correspondem a uma realidade física. Há toda uma infra-estrutura de confiança para garantir que está tudo a funcionar: que os motoristas estão a ser pagos, que as estradas estão em condições, que os padrões de tráfego são correctamente previstos. Isso diz algo sobre informação: eu não confio quando olho para os horários dos autocarros em Cambridge [cidade onde estão instalados a Universidade de Harvard e o MIT], no Massachusetts, um bastião de proezas tecnocráticas. Mas confio quando leio na Alemanha. [...] O mesmo acontece com a medicina.</p><p>[Nos EUA] quais têm sido as pessoas menos dispostas a confiar nas vacinas? É a direita radical, que não confia em nada do que a esquerda progressista diz; é a população afro-americana, que não confia na medicina exercida por brancos; são os trabalhadores mal pagos, que repetidas vezes têm tido dificuldade em aceder a medicamentos, que não têm seguro e que, se faltam ao trabalho, ficam numa situação difícil. Creio que a confiança nas instituições, a experiência e os factos estão relacionados. »</p><ul class="list"><li><a href="https://www.publico.pt/2021/11/14/ciencia/entrevista/sheila-jasanoff-desconfianca-ciencia-relacionada-desconfianca-autoridade-geral-1983855" rel="noopener noreferrer" target="_blank">Link ↗</a></li></ul>]]></description>
-</item>
-<item>
-<title>Frederico Muñoz : « Com quem vota cada um dos partidos?</title>
-<link>https://davidescarso.github.io/notes/2021-11-07-080201-frederico-munoz-com-quem-vota-cada-um-dos-partidos.html</link>
-<guid isPermaLink="true">https://davidescarso.github.io/notes/2021-11-07-080201-frederico-munoz-com-quem-vota-cada-um-dos-partidos.html</guid>
-<pubDate>Sun, 07 Nov 2021 08:02:01 +0000</pubDate>
-<description><![CDATA[Frederico Muñoz : « Com quem vota cada um dos partidos? Que relações se podem extrair dos padrões de votação – e apenas das votações? Observar-se-á um resultado enquadrável nos conceitos de Esquerda e Direita ou, pelo contrário, emergem dimensões diferentes?
-Nestas páginas iremos obter, processar e analisar todo o histórico de votações do período 2015-2021, aplicando um conjunto de métricas: A obtenção dos dados das votações realizadas com base nos dados abertos disponibilizados pela página oficial do Parlamento; O tratamento dos dados de forma à criação de uma tabela consistente e mais facilmente analisável; A criação de diagramas e tabelas de agrupamento, matrizes de distância e afinidade e mapas bi e tridimensionais de posicionamento relativos dos partidos. »<ul class="list"><li><a href="https://fsmunoz.github.io/parlamento/html/intro.html" rel="noopener noreferrer" target="_blank">Link ↗</a></li></ul>]]></description>
 </item>
 </channel>
 </rss>

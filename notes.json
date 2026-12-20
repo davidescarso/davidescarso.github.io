@@ -7,6 +7,13 @@
   "body_html": "[texto]"
  },
  {
+  "title": "Onde está hoje o ecocentro móvel",
+  "date": "2026-12-20 00:25:00",
+  "lang": "pt",
+  "source": "site",
+  "body_html": "O ecocentro móvel da Câmara de Lisboa muda de sítio de seis em seis dias. Fiz uma página com mapa que mostra <a href=\"https://davidescarso.github.io/ecocentro.html\">onde está hoje</a> e por onde passa a seguir, a partir dos dados públicos da Câmara."
+ },
+ {
   "title": "Aliens, finalmente",
   "date": "2026-07-08",
   "lang": "pt",
