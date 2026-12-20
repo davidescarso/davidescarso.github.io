@@ -38,8 +38,12 @@ em ordem cronológica inversa.
   o ecocentro móvel em Lisboa. Usa `style.css` + mapa Leaflet (CDN
   unpkg) com fundo OpenStreetMap. Lê os dados em direto do ArcGIS da
   CML (camada «Ecocentros Móveis»); se falhar, usa a cópia em
-  `assets/data/ecocentros-moveis.geojson`. Sem link no menu nem no
-  sitemap
+  `assets/data/ecocentros-moveis.geojson`. Os 23 locais e o calendário
+  estão também escritos no HTML (para motores de pesquisa); o código
+  substitui essa lista pelas próximas paragens. Se a CML mudar o
+  calendário, a lista escrita fica desatualizada e é preciso refazê-la.
+  Sem link no menu; está no sitemap (via `PAGES` em
+  `scripts/generate_sitemap.py`)
 - `/notes/{slug}.html` — página individual para cada uma das 96 entradas
 - `/feed.xml` — RSS 2.0 com as 50 mais recentes
 

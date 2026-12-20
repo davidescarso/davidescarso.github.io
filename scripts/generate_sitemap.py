@@ -13,6 +13,7 @@ PAGES = [
     "research.html",
     "about.html",
     "contact.html",
+    "ecocentro.html",
 ]
 
 
